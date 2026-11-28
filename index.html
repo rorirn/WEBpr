@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopet - Pet Adoption</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" class="home-link" aria-label="Home">
+                <img src="house-logo.png" alt="Home">
+            </a>
+            <img src="brand-text-logo.png" alt="Adopet" class="brand-logo">
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="care.html">Caring</a>
+            <a href="adopt.php">Request</a>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>A warm home for every precious pet</h1>
+            <p>Give them a second chance and a loving family. Browse available pets for adoption and change lives today.</p>
+            <a href="pets.html" class="btn-primary">Find your new friend</a>
+        </div>
+        <div class="hero-image">
+            <img src="cutetwocat.jpg" alt="two cute cat" class="hero-img">
+        </div>
+    </section>
+
+      <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <span class="stats-number">100+</span>
+                    <span class="stats-label">Pets Adopted</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-number">75+</span>
+                    <span class="stats-label">Happy families</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-number">15+</span>
+                    <span class="stats-label">Partner Shelters</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>About Us</h2>
+        <p>We are a platform dedicated to facilitating pet adoption, connecting loving families with pets in need of a safe place.</p>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Adopting A New Pet Is Simple, Clear, and designed to match every animal
+                    with a caring home. </p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="steps-card">
+                    <h3>1. Browse Pets</h3>
+                    <p>Explore available pets and check their age, personality, and care needs.</p>
+                </div>
+            <div class="steps-card">
+                <h3>2. Submit Application</h3>
+                <p>fill out the adoption form with your details so thr shelter team can review your request.</p>
+            </div>
+            <div class="steps-card">
+                <h3>3. Welcome Home</h3>
+                <p>Complete The Adoption Process and bring your new companion into a warm home.</p>
+            </div>
+          </div>
+        </div>
+
+    </section>
+
+
+
+    <section class="reviews-section">
+        <h2>Happy Adoption Stories</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <p>"A wonderful and easy experience! Milo has become an indispensable part of my family's life."</p>
+                <h4>Sarah Ahmed</h4>
+            </div>
+            <div class="review-card">
+                <p>"Thank you for your convenient services."</p>
+                <h4>Mohammed Khalid</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Adopet - IT 271 Web Development Project. All rights reserved.</p>
+    </footer>
+
+   <script>
+  const statNumbers = document.querySelectorAll(".stats-number");
+
+  const animateCount = (el) => {
+    const rawText = el.textContent.trim();
+    const hasPlus = rawText.endsWith("+");
+    const target = parseInt(rawText.replace(/\D/g, ""), 10);
+    if (isNaN(target)) return;
+
+    let current = 0;
+    const steps = 35;
+    const increment = target / steps;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        el.textContent = hasPlus ? `${target}+` : `${target}`;
+        clearInterval(timer);
+      } else {
+        el.textContent = hasPlus ? `${Math.floor(current)}+` : `${Math.floor(current)}`;
+      }
+    }, 30);
+  };
+
+  statNumbers.forEach(animateCount);
+</script>
+
+</body>
+</html>
