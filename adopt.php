@@ -1,0 +1,123 @@
+<?php
+// Connect to the database
+include "db.php";
+
+// Store the confirmation message
+$message = "";
+
+// Check if the form was submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    // Get the values entered by the user
+    $fullname = $_POST["fullname"];
+    $phone = $_POST["phone"];
+    $petname = $_POST["petname"];
+    $experience = $_POST["experience"];
+
+    // SQL query to insert the adoption request
+    $sql = "INSERT INTO adoption_requests
+    (fullname, phone, petname, experience)
+    VALUES (?, ?, ?, ?)";
+
+    // Prepare the SQL statement
+    $stmt = mysqli_prepare($conn, $sql);
+
+    // Bind the form values to the SQL statement
+    mysqli_stmt_bind_param($stmt, "ssss",
+        $fullname, $phone, $petname, $experience);
+
+    // Execute the query and display a message
+    if (mysqli_stmt_execute($stmt)) {
+        $message = "Thank you, $fullname! Your request to adopt $petname has been received.";
+    } else {
+        $message = "Error submitting request.";
+    }
+
+    // Close the prepared statement
+    mysqli_stmt_close($stmt);
+}
+
+// Retrieve adoption requests from the database
+$requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_requests ORDER BY id DESC");
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Adoption</title>
+    <link rel="stylesheet" href="style copy.css">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<header class="navbar">
+   <div class="logo">
+    <a href="index.html" class="home-link" aria-label="Home">
+        <img src="house-logo copy.png" alt="Home">
+    </a>
+    
+</div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pets.html">Adoptable Pets</a>
+        <a href="care.html">Pet Care</a>
+        <a href="adopt.php" class="active">Apply for adoption</a>
+    </nav>
+</header>
+
+<!-- Adoption request heading -->
+<h1>Pet Adoption Request</h1>
+
+<!-- Display the confirmation message -->
+<p><?php echo $message; ?></p>
+
+<!-- Adoption request form -->
+<form method="POST">
+
+    <label>Full Name:</label>
+    <input type="text" name="fullname" required>
+    <br><br>
+
+    <label>Phone Number:</label>
+    <input type="text" name="phone" required>
+    <br><br>
+
+    <label>Pet Name:</label>
+    <input type="text" name="petname" required>
+    <br><br>
+
+    <label>Previous Experience:</label>
+    <select name="experience">
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Submit Request</button>
+
+</form>
+
+<!-- Display submitted adoption requests -->
+<h2>Submitted Requests</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Pet Name</th>
+        <th>Experience</th>
+    </tr>
+
+    <?php while ($row = mysqli_fetch_assoc($requests)) { ?>
+    <tr>
+        <td><?php echo $row['id']; ?></td>
+        <td><?php echo htmlspecialchars($row['petname']); ?></td>
+        <td><?php echo htmlspecialchars($row['experience']); ?></td>
+    </tr>
+    <?php } ?>
+
+</table>
+
+</body>
+</html>
