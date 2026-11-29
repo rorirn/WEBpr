@@ -58,23 +58,22 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
     </a>
     
 </div>
-
     <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="pets.html">Adoptable Pets</a>
-        <a href="care.html">Pet Care</a>
-        <a href="adopt.php" class="active">Apply for adoption</a>
+        <a href="pets.html">Pets</a>
+        <a href="care.html">Caring</a>
+        <a href="adopt.php" class="active">Requests</a>
     </nav>
 </header>
-
-<!-- Adoption request heading -->
-<h1>Pet Adoption Request</h1>
-
-<!-- Display the confirmation message -->
-<p><?php echo $message; ?></p>
-
 <!-- Adoption request form -->
+<section class="form-section">
+    <div class="form-box">
+            <h1>Pet Adoption Request</h1>
+            <?php if(!empty($message)){?>
+             <p class="success-msg"><?php echo $message; ?></p>
+             <?php } ?>
 <form method="POST">
+    
 
     <label>Full Name:</label>
     <input type="text" name="fullname" required>
@@ -98,8 +97,10 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
     <button type="submit">Submit Request</button>
 
 </form>
-
+</div>
+</section>
 <!-- Display submitted adoption requests -->
+<?php if($requests && mysqli_num_rows($requests) > 0){ ?>
 <h2>Submitted Requests</h2>
 
 <table>
@@ -118,6 +119,6 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
     <?php } ?>
 
 </table>
-
+<?php } ?>
 </body>
 </html>
