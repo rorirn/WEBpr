@@ -1,5 +1,5 @@
 :root {
-    --forset-green: #314839;
+    --forset-green: #314B39;
     --warm-taupe: #6b6252;
     --terracotta: #a85f3d;
     --sage-green: #8a9a82;
@@ -350,14 +350,14 @@ a.btn-primary:hover, .btn-primary:hover {
 
 
 
-/* الفوتر السفلي */
+/* الفوتر السفلي 
 footer {
   background-color: var(--charcaol-dark);
   color: var(--cream-light);
   padding: 28px 0;
   text-align: center;
   font-size: 0.85rem;
-}
+}*/
 
 /* التجاوب مع الشاشات الصغيرة (موبايل) */
 @media (max-width: 900px) {

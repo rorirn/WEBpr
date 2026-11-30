@@ -127,5 +127,9 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
 
 </table>
 <?php } ?>
+<footer class="footer">
+        <p>Another chance for little lives</p>
+        <small>© 2026 Adopet. Student project.</small>
+    </footer>
 </body>
 </html>
