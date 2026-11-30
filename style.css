@@ -62,7 +62,7 @@ header .container {
 
 .navbar {
   width: 100%;
-  background-color: var(--forset-green);
+  background-color: #314B39;
   padding: 20px 6%;
   border-bottom: 1px solid var(--sand-soft);
   display: flex;

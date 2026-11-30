@@ -45,23 +45,32 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pet Adoption</title>
     <link rel="stylesheet" href="style copy.css">
+    <link rel="stylesheet" href="caring-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!-- Navigation Bar -->
 <header class="navbar">
-   <div class="logo">
+   <a class="small-logo" href="index.html">
+    <img src="images/adopet-logo.png" alt="Adopet">
+   </a>
+   <!--<div class="logo">
     <a href="index.html" class="home-link" aria-label="Home">
         <img src="house-logo copy.png" alt="Home">
-    </a>
-    
-</div>
-    <nav class="nav-links">
+    </a>-->
+    </div>
+    <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="pets.html">Pets</a>
-<a href="Adopet/Adopet_Caring_Page_Simplified/Adopet_Caring_Page/caring.html">Caring</a>    </nav>
+        <a href="caring.html">Caring</a>  
+        <a href="adopt.php" class="active">Request</a>
+    </div>
 </header>
 <!-- Adoption request form -->
 <section class="form-section">
