@@ -61,9 +61,7 @@ $requests = mysqli_query($conn, "SELECT id, petname, experience FROM adoption_re
     <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="pets.html">Pets</a>
-        <a href="care.html">Caring</a>
-        <a href="adopt.php" class="active">Requests</a>
-    </nav>
+<a href="Adopet/Adopet_Caring_Page_Simplified/Adopet_Caring_Page/caring.html">Caring</a>    </nav>
 </header>
 <!-- Adoption request form -->
 <section class="form-section">
